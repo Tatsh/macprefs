@@ -21,7 +21,7 @@ if TYPE_CHECKING:
 @pytest.mark.parametrize(('input_bytes', 'expected'), [(b'valid', True), (b'\xff\xfe', False)])
 def test_can_decode_unicode(
         input_bytes: bytes,
-        expected: bool) -> None:  # ruff:ignore[boolean-annotated-positional-parameter]
+        expected: bool) -> None:  # ruff:ignore[boolean-type-hint-positional-argument]
     assert _can_decode_unicode(input_bytes) == expected
 
 
@@ -31,7 +31,7 @@ def test_can_decode_unicode(
     'key': b'\xff\xfe'
 }, False), ([1, 2, 3], True), ([b'\xff\xfe'], False), ([datetime.now(tz=UTC)], False)])
 def test_is_simple(input_value: Any,
-                   expected: bool) -> None:  # ruff:ignore[boolean-annotated-positional-parameter]
+                   expected: bool) -> None:  # ruff:ignore[boolean-type-hint-positional-argument]
     assert is_simple(input_value) == expected
 
 
