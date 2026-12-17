@@ -63,7 +63,7 @@ license = "MIT"
 name = "macprefs"
 readme = "README.md"
 requires-python = ">=3.11.5,<4.0"
-version = "0.4.3"
+version = "0.5.0"
 
 [[project.authors]]
 email = "audvare@gmail.com"

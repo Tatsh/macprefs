@@ -8,6 +8,17 @@ and this project adheres to
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-17
+
+### Changed
+
+- Synchronised the project with the latest cruft template.
+- Updated dependencies.
+
+### Fixed
+
+- A property list file with malformed XML no longer aborts the export. The file is skipped.
+
 ### Removed
 
 - Support for Python 3.10. Python 3.11 or later is now required.

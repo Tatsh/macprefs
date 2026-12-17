@@ -5,11 +5,11 @@ local utils = import 'utils.libjsonnet';
   description: 'Command and library to export macOS preferences.',
   keywords: ['command line', 'macos', 'preferences', 'utilities'],
   project_name: 'macprefs',
-  version: '0.4.3',
+  version: '0.5.0',
   want_main: true,
   want_flatpak: false,
   want_snap: false,
-  security_policy_supported_versions: { '0.4.x': ':white_check_mark:' },
+  security_policy_supported_versions: { '0.5.x': ':white_check_mark:' },
   supported_platforms: 'macos',
   pyproject+: {
     project+: {
