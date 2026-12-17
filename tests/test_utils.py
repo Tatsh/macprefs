@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
+from xml.parsers.expat import ExpatError
 import plistlib
 import subprocess as sp
 import sys
@@ -69,9 +70,10 @@ async def test_try_parse_plist_valid(mocker: MockerFixture) -> None:
 
 
 @pytest.mark.asyncio
-async def test_try_parse_plist_invalid(mocker: MockerFixture) -> None:
+@pytest.mark.parametrize('exc', [ExpatError, plistlib.InvalidFileException, ValueError])
+async def test_try_parse_plist_invalid(mocker: MockerFixture, exc: type[Exception]) -> None:
     mock_open = mocker.patch('pathlib.Path.open')
-    mock_load = mocker.patch('plistlib.load', side_effect=ValueError)
+    mock_load = mocker.patch('plistlib.load', side_effect=exc)
     domain, result = await try_parse_plist('test_domain', AnyioPath('test.plist'))
     assert domain == 'test_domain'
     assert result == {}

@@ -6,6 +6,7 @@ from datetime import UTC, datetime
 from shlex import quote
 from subprocess import CalledProcessError
 from typing import IO, TYPE_CHECKING, Any, cast
+from xml.parsers.expat import ExpatError
 import asyncio
 import asyncio.subprocess as sp
 import logging
@@ -88,10 +89,10 @@ async def try_parse_plist(domain: str, plist_out: Path) -> tuple[str, PlistRoot]
     async with await plist_out.open('rb') as f:
         try:
             plist_parsed = await anyio.to_thread.run_sync(plistlib.load, f.wrapped)
-        except (plistlib.InvalidFileException, ValueError) as e:
+        except (ExpatError, plistlib.InvalidFileException, ValueError) as e:
             log.debug('%s: Invalid property list file: %s', f.name, e)
-            # If this condition is reached, the domain is likely in the
-            # BAD_DOMAINS list so the output will be discarded
+            # If this condition is reached, the domain is likely in `BAD_DOMAINS` and the output is
+            # discarded.
             return domain, {}
         return domain, remove_data_fields(plist_parsed)
 
